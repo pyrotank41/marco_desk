@@ -1,0 +1,54 @@
+{
+ "actions": [],
+ "creation": "2026-12-22 00:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": ["enabled", "marco_address", "workspace", "column_break_help", "help"],
+ "fields": [
+  {
+   "default": "0",
+   "description": "Everyone who can open Desk sees the button. Each person connects their own Marco account.",
+   "fieldname": "enabled",
+   "fieldtype": "Check",
+   "label": "Show the Marco button"
+  },
+  {
+   "description": "In Marco, open Settings, then Work apps, and copy the Marco address.",
+   "fieldname": "marco_address",
+   "fieldtype": "Data",
+   "label": "Marco address",
+   "mandatory_depends_on": "eval:doc.enabled"
+  },
+  {
+   "description": "Shown on the same page in Marco.",
+   "fieldname": "workspace",
+   "fieldtype": "Data",
+   "label": "Workspace name",
+   "mandatory_depends_on": "eval:doc.enabled"
+  },
+  { "fieldname": "column_break_help", "fieldtype": "Column Break" },
+  { "fieldname": "help", "fieldtype": "HTML", "label": "Help" }
+ ],
+ "issingle": 1,
+ "links": [],
+ "modified": "2026-12-22 00:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Marco Desk",
+ "name": "Marco Settings",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "email": 1,
+   "print": 1,
+   "read": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}
