@@ -6,7 +6,7 @@ Targets Frappe 15 and 16. Tested on ERPNext 16.61.0 with Frappe 16.62.0. MIT lic
 
 ## Install on a site
 
-Choose one installation method. The app starts disabled. The repository is private, so the installer needs read access to this repository only.
+Choose one installation method. The app starts disabled. The repository is public. No GitHub login or access token is required to download the app. Installation still requires permission to manage apps on the target bench and site.
 
 ### Hosting dashboard
 
