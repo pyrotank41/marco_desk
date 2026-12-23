@@ -2,22 +2,41 @@
 
 Adds one Marco button to every Desk page. It opens Marco beside the record you are working on, so "what's blocking this order?" is about that order.
 
-Works with Frappe 15 and 16, with or without ERPNext. MIT licensed.
+Targets Frappe 15 and 16. Tested on ERPNext 16.61.0 with Frappe 16.62.0. MIT licensed.
 
-## Install
+## Install on a site
+
+Choose one installation method. The app starts disabled. The repository is private, so the installer needs read access to this repository only.
+
+### Hosting dashboard
+
+On a [Frappe Cloud private bench group](https://docs.frappe.io/cloud/installing-an-app), open **Apps → Add App** and select the custom GitHub app source `pyrotank41/marco_desk`, branch `main`. Deploy the updated bench to the intended site. Then open that site's **Apps → Install App** and select **Marco Desk**. On a managed deployment, give the operator the [release](https://github.com/pyrotank41/marco_desk/releases/tag/v0.1.0) and the exact site name.
+
+### Self-managed Bench
+
+Run from the bench directory with your site's name in place of `desk.example.com`. Skip get-app if this bench already contains Marco Desk.
 
 ```sh
-bench get-app <repository address>
-bench --site <your site> install-app marco_desk
+bench get-app --branch main https://github.com/pyrotank41/marco_desk.git
+bench --site desk.example.com install-app marco_desk
+bench --site desk.example.com list-apps
 ```
 
-Then connect the two sides:
+Confirm that `marco_desk` appears. For container deployments, include the app and built assets in the persistent image so they survive replacement.
+
+## Connect the site
 
 1. In Marco, an owner or admin opens **Settings → Work apps** and adds your site's address, for example `https://erp.example.com`.
 2. In Desk, open **Marco Settings**. Paste the Marco address and workspace name from that same page, tick **Show the Marco button** and save.
 3. Reload Desk. Each person connects their own Marco account the first time they open it.
 
 Your site must use `https`. Plain `http` works only on `localhost` or `127.0.0.1` with a local development Marco.
+
+## Verify and switch over
+
+Open Desktop in a new tab before opening any record. Look for the Marco button at bottom right, or press Ctrl+Shift+K (⌘⇧K on Mac). Open a saved order and then a list. Confirm the panel reflects the order and clears it on the list. Reload the list directly and check that only one button appears. A phone shows the orange icon. Public website pages and separate apps outside Desk are out of scope.
+
+If replacing a form-specific pilot, keep its configuration until the native button is verified. Disable the old Client Script and reload. To roll back, clear **Show the Marco button**, save, and reload Desk. Re-enable the old script only if you want that pilot back. To revoke panel sessions, remove the site from **Work apps** in Marco.
 
 ## What this app does
 
